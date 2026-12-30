@@ -1,0 +1,7 @@
+#!/bin/bash
+# The parser of Scheme+ for Mosh (SRFI 110) :
+#   sweet-infix2prefix4mosh [--verbose] program+.scm > program.sps
+# Mosh keeps the compiled libraries in the directory .mosh of HOME : the ones of the parser are in compiled/.mosh (made by make)
+D=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
+unset MOSH_LOADPATH
+exec "$D/tools/private-cache.sh" "$D/compiled" "$D/mosh+" "$D/sweet-infix2prefix4mosh.sps" "$@" < /dev/null
