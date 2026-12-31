@@ -75,7 +75,8 @@ a greater one , but the calls that are not finished , and the continuations , ke
 after that reads wrong arguments , and as the garbage collector can free the old stack a deep recursion can stop with an error that has
 no reason (<code>car: pair required</code>) or give a wrong result , at some runs only : the conversion of a big program by the parsers
 failed about one time in five. The patch saves positions in the stack instead of addresses ; with it , 72 conversions of 72 are right.
-It is proposed to the author of Mosh (<a href="https://github.com/higepon/mosh/pull/271" target="_blank">pull request 271</a>).
+The author of Mosh accepted it (<a href="https://github.com/higepon/mosh/pull/271" target="_blank">pull request 271</a>) : it is in the
+sources of Mosh on GitHub , but not yet in a release , so 0.2.9-rc1 still needs the patch.
 make checks this one.</li>
 <li><b>-U_FORTIFY_SOURCE</b> : with the default options of Ubuntu , Mosh stops on <code>(number-&gt;string -5)</code> (a buffer
 declared one character too long in src/Arithmetic.cpp). make checks this one.</li>
